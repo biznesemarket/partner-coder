@@ -7,6 +7,10 @@
 
 ### Added
 
+- Публичная витрина и центр помощи: README-лендинг (что это, зачем, как
+  использовать, тарифы, безопасность, блок «Помощь (HELP)»), `HELP.md`
+  (старт, роли, расчёт, FAQ, диагностика, контакты), `ROADMAP.md` с планом
+  итераций и шаблон обращения `.github/ISSUE_TEMPLATE/help.yml`.
 - Монорепозиторий pnpm + Turborepo, strict TypeScript, ESLint/Prettier, Vitest.
 - `@partner-coder/domain`: политика (Zod + V-01…V-08), часовые пояса и DST,
   классы времени, union, капы, калькулятор дня, экономика (amount/cash/equity/
