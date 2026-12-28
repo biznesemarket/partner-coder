@@ -1,0 +1,66 @@
+name: Помощь / вопрос
+description: Задать вопрос по продукту, установке или использованию
+title: "[Помощь] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Здесь можно задать вопрос по продукту, установке или использованию.
+        Перед отправкой загляните в [HELP.md](https://github.com/biznesemarket/partner-coder/blob/main/HELP.md).
+        **Не публикуйте** здесь секреты, токены, персональные данные и код клиентов.
+        Уязвимости безопасности — на security@pcoder.ru (см. SECURITY.md).
+  - type: dropdown
+    id: role
+    attributes:
+      label: Роль
+      options:
+        - Директор клиента
+        - Разработчик
+        - Администратор / поддержка вендора
+        - Оцениваю продукт
+        - Другое
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Тема
+      options:
+        - Начало работы и доступ
+        - Установка и локальный запуск
+        - Вход, TOTP и passkey
+        - Расчет и начисления
+        - Политика и тарифы
+        - MCP / агент / расширение
+        - Документация и help
+        - Другое
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Вопрос
+      description: Опишите, что пытаетесь сделать и что уже пробовали.
+    validations:
+      required: true
+  - type: textarea
+    id: checked
+    attributes:
+      label: Что уже проверили
+      description: Команды, шаги, текст ошибки — без секретов, токенов и персональных данных.
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Версия / коммит
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Подтверждение
+      options:
+        - label: В сообщении нет секретов, токенов и персональных данных
+          required: true

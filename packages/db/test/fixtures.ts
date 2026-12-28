@@ -108,7 +108,7 @@ export async function seedTenant(
   );
   await pool.query(
     `insert into provisioning_packages (id, customer_id, token_hash, token_prefix, version, status, expires_at, created_by)
-     values ($1, $2, $3, $4, '0.1.0', 'issued', '2026-12-01T00:00:00Z', $5)`,
+     values ($1, $2, $3, $4, '0.1.0', 'issued', now() + interval '30 days', $5)`,
     [
       ids.package,
       ids.customer,
@@ -143,7 +143,7 @@ export async function seedTenant(
   );
   await pool.query(
     `insert into auth_sessions (id, user_id, token_hash, token, expires_at)
-     values ($1, $2, $3, $4, '2026-12-01T00:00:00Z')`,
+     values ($1, $2, $3, $4, now() + interval '30 days')`,
     [
       ids.authSession,
       ids.user,
@@ -263,7 +263,7 @@ export async function seedTenant(
   );
   await pool.query(
     `insert into invitations (id, tenant_id, email, role, token_hash, status, invited_by, expires_at)
-     values ($1, $2, $3, 'developer', $4, 'pending', $5, '2026-12-01T00:00:00Z')`,
+     values ($1, $2, $3, 'developer', $4, 'pending', $5, now() + interval '7 days')`,
     [
       ids.invitation,
       ids.tenant,
@@ -326,7 +326,7 @@ export async function seedTenant(
   );
   await pool.query(
     `insert into idempotency_keys (id, tenant_id, scope, key, request_hash, expires_at)
-     values ($1, $2, 'POST /v1/tenant/test', $3, $4, '2026-12-01T00:00:00Z')`,
+     values ($1, $2, 'POST /v1/tenant/test', $3, $4, now() + interval '30 days')`,
     [ids.idempotency, ids.tenant, `key-${suffix}-${ids.idempotency.slice(0, 8)}`, "f".repeat(64)],
   );
 
